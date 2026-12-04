@@ -1,0 +1,23 @@
+/*
+ * AI 视频列表（中英文共用）
+ * 每条视频只需填一个 B 站或 YouTube 链接，页面自动识别平台并直接嵌入播放。
+ * category 可选：
+ *   - "explainer" : 原理教学（神经网络、Transformer、大模型机制等）
+ *   - "news"      : 动态速递（1–2 分钟前沿趋势与新闻短视频）
+ */
+window.AI_VIDEOS = [
+  {
+    category: "explainer",
+    date: "2026-12-04",
+    duration: "05:13",
+    url: "https://www.bilibili.com/video/BV1vykWzUEKx",
+    zh: {
+      title: "神经网络和 Transformer 架构",
+      desc: "用直观的动态可视化，拆解神经网络如何通过前向传播预测、反向传播与梯度下降从错误中学习，以及 Transformer 如何凭借词嵌入、位置编码与自注意力（Q·K·V）让全句并行互联。"
+    },
+    en: {
+      title: "Neural Networks & Transformer Architecture Explained",
+      desc: "An intuitive visual walkthrough of how neural networks predict and learn through forward and backpropagation, and how Transformers connect every word in parallel with embeddings, positional waves, and Q·K·V self-attention."
+    }
+  }
+];
