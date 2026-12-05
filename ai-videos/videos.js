@@ -3,9 +3,23 @@
  * 每条视频只需填一个 B 站或 YouTube 链接，页面自动识别平台并直接嵌入播放。
  * category 可选：
  *   - "explainer" : 原理教学（神经网络、Transformer、大模型机制等）
- *   - "news"      : 动态速递（1–2 分钟前沿趋势与新闻短视频）
+ *   - "news"      : 动态速递（前沿趋势与最新动态视频）
  */
 window.AI_VIDEOS = [
+  {
+    category: "news",
+    date: "2026-12-05",
+    duration: "05:41",
+    url: "https://www.bilibili.com/video/BV16Skaz7ECt",
+    zh: {
+      title: "Transformer 之后的新范式",
+      desc: "直观拆解后 Transformer 新范式：稀疏与白板记忆、循环静默深思、TTT 活体学习，及三大特种新赛道。"
+    },
+    en: {
+      title: "Post-Transformer Paradigms in 2026",
+      desc: "A visual overview of AI beyond classic Transformers: sparse vs. whiteboard memory, looped silent reasoning, Test-Time Training live weights, and three specialized frontiers."
+    }
+  },
   {
     category: "explainer",
     date: "2026-12-04",
