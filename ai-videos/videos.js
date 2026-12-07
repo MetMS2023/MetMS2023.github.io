@@ -7,6 +7,20 @@
  */
 window.AI_VIDEOS = [
   {
+    category: "explainer",
+    date: "2026-12-07",
+    duration: "03:14",
+    url: "https://www.bilibili.com/video/BV1hckQzQEB7",
+    zh: {
+      title: "vLLM 与 SGLang：AI 推理引擎如何榨干 GPU？",
+      desc: "动画拆解 vLLM 与 SGLang 核心原理：显存分页、Radix 前缀树与 LRU、Prefill/Decode 分块搭顺风车、PD 分离与投机解码如何榨干 GPU。"
+    },
+    en: {
+      title: "vLLM & SGLang: How AI Inference Engines Saturate GPUs",
+      desc: "A visual simulation of how modern LLM inference engines multiply GPU throughput: PagedAttention virtual memory, RadixAttention prefix trees & LRU eviction, Prefill vs. Decode chunked piggybacking, PD disaggregation, quantization, and MTP speculative decoding."
+    }
+  },
+  {
     category: "news",
     date: "2026-12-05",
     duration: "05:41",
