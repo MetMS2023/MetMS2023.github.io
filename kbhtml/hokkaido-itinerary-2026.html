@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>北海道冬日行程 2026.12.13–12.23</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    }
+
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    /* Header */
+    .hero {
+      padding: 20px 4px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--cp-text-muted);
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--cp-border-strong);
+    }
+
+    /* Sticky Nav */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--cp-bg);
+      padding: 8px 0 10px;
+      border-bottom: 1px solid var(--cp-border);
+      margin: 0 -12px 14px;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar,
+    .day-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      flex-shrink: 0;
+      border: 1px solid var(--cp-border);
+      background: var(--cp-surface);
+      color: var(--cp-text-muted);
+      border-radius: 0.625rem;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--cp-accent);
+      border-color: var(--cp-accent);
+      color: var(--cp-accent-fg);
+    }
+
+    .day-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .day-chip {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: var(--cp-surface-soft);
+      border: 1px solid var(--cp-border);
+      color: var(--cp-text);
+      border-radius: 0.625rem;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      text-align: center;
+      min-width: 54px;
+    }
+
+    .day-chip span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--cp-text-muted);
+    }
+
+    .day-chip.highlight {
+      border-color: var(--cp-accent);
+      background: var(--cp-accent-soft);
+      color: var(--cp-accent);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--cp-surface);
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+      scroll-margin-top: 108px;
+    }
+
+    .card-accent {
+      border-left: 4px solid var(--cp-accent);
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--cp-accent);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .info-box {
+      background: var(--cp-bg-elevated);
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      padding: 10px 12px;
+    }
+
+    .info-box-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cp-text-muted);
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-box-main {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cp-text);
+    }
+
+    .info-box-sub {
+      font-size: 0.78rem;
+      color: var(--cp-text-muted);
+      margin-top: 2px;
+    }
+
+    .mono {
+      font-family: Consolas, "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 0.625rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--cp-border);
+      background: var(--cp-surface-soft);
+      color: var(--cp-text-muted);
+      white-space: nowrap;
+    }
+
+    .badge-booked {
+      background: var(--cp-accent-soft);
+      border-color: var(--cp-accent);
+      color: var(--cp-accent);
+    }
+
+    .badge-ok {
+      border-color: var(--cp-success);
+      color: var(--cp-success);
+      background: var(--cp-surface);
+    }
+
+    .badge-warn {
+      border-color: var(--cp-warning);
+      color: var(--cp-warning);
+      background: var(--cp-surface);
+    }
+
+    .badge-danger {
+      border-color: var(--cp-danger);
+      color: var(--cp-danger);
+      background: var(--cp-surface);
+    }
+
+    /* Revisions Box */
+    .fix-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fix-item {
+      background: var(--cp-bg-elevated);
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .fix-item strong {
+      color: var(--cp-accent);
+    }
+
+    /* Day Card Header */
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--cp-border);
+      margin-bottom: 12px;
+    }
+
+    .day-date {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .day-theme {
+      font-size: 0.84rem;
+      color: var(--cp-text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* Booking banner inside day */
+    .ticket-strip {
+      background: var(--cp-accent-soft);
+      border: 1px solid var(--cp-accent);
+      border-radius: 0.625rem;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+    }
+
+    .ticket-strip strong {
+      color: var(--cp-accent);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 16px;
+      margin: 0 0 12px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--cp-border);
+    }
+
+    .stop {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .stop:last-child {
+      margin-bottom: 0;
+    }
+
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cp-accent);
+      border: 2px solid var(--cp-surface);
+    }
+
+    .stop-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stop-time {
+      font-family: Consolas, "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+      color: var(--cp-accent);
+      font-weight: 700;
+    }
+
+    .stop-desc {
+      font-size: 0.84rem;
+      color: var(--cp-text-muted);
+      margin-top: 2px;
+    }
+
+    .transit {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 5px 0 2px;
+      padding: 3px 8px;
+      background: var(--cp-surface-soft);
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      font-size: 0.76rem;
+      color: var(--cp-text-soft);
+    }
+
+    /* Food block */
+    .food-box {
+      background: var(--cp-bg-elevated);
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .food-head {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cp-text);
+      margin-bottom: 6px;
+    }
+
+    .food-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.83rem;
+      color: var(--cp-text-muted);
+    }
+
+    .food-list li {
+      margin-bottom: 4px;
+    }
+
+    .food-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .food-list strong {
+      color: var(--cp-text);
+    }
+
+    /* Alert / Note */
+    .note {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 0.625rem;
+      border: 1px solid var(--cp-border);
+      background: var(--cp-surface-soft);
+      font-size: 0.8rem;
+      color: var(--cp-text-muted);
+    }
+
+    .note strong {
+      color: var(--cp-text);
+    }
+
+    /* Checklist */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      background: var(--cp-bg-elevated);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .check-item input {
+      margin-top: 3px;
+      accent-color: var(--cp-accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--cp-text-soft);
+      padding: 8px 4px 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <h1 class="hero-title">北海道冬日行程手账</h1>
+        <p class="hero-sub">2026/12/13 (日) — 12/23 (三) · 札幌 → 旭川 → 新千岁</p>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button">深色/浅色</button>
+    </header>
+
+    <nav class="sticky-nav" aria-label="行程导航">
+      <div class="filter-row" id="cityFilters">
+        <button class="pill active" data-filter="all" type="button">全部 11 天</button>
+        <button class="pill" data-filter="sapporo" type="button">札幌 &amp; 小樽 (13–18)</button>
+        <button class="pill" data-filter="asahikawa" type="button">旭川 &amp; 美瑛富良野 (19–21)</button>
+        <button class="pill" data-filter="airport" type="button">机场 &amp; 返程 (22–23)</button>
+      </div>
+      <div class="day-strip">
+        <a class="day-chip" href="#overview">总览<span>住宿/票</span></a>
+        <a class="day-chip highlight" href="#asahikawa-fix">旭川修正<span>必看</span></a>
+        <a class="day-chip" href="#d1213">12/13<span>周日</span></a>
+        <a class="day-chip" href="#d1214">12/14<span>周一</span></a>
+        <a class="day-chip" href="#d1215">12/15<span>滑雪1</span></a>
+        <a class="day-chip" href="#d1216">12/16<span>小樽</span></a>
+        <a class="day-chip" href="#d1217">12/17<span>滑雪2</span></a>
+        <a class="day-chip highlight" href="#d1218">12/18<span>JR旭川</span></a>
+        <a class="day-chip" href="#d1219">12/19<span>动物园</span></a>
+        <a class="day-chip" href="#d1220">12/20<span>富良野</span></a>
+        <a class="day-chip" href="#d1221">12/21<span>美瑛</span></a>
+        <a class="day-chip" href="#d1222">12/22<span>机场</span></a>
+        <a class="day-chip" href="#d1223">12/23<span>返程</span></a>
+      </div>
+    </nav>
+
+    <!-- Overview Card -->
+    <section class="card" id="overview">
+      <div class="section-label">已确认住宿与交通总览</div>
+      <div class="summary-grid">
+        <div class="info-box">
+          <div class="info-box-title">
+            <span>12/13 – 12/18（5晚 · 札幌）</span>
+            <span class="badge badge-ok">已订</span>
+          </div>
+          <div class="info-box-main">微笑酒店 PREMIUM 札幌薄野</div>
+          <div class="info-box-sub">Smile Hotel PREMIUM Sapporo Susukino · 南4条西1丁目13-1</div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-title">
+            <span>12/18 19:00 – 20:25（札幌 → 旭川）</span>
+            <span class="badge badge-booked">JR 已订</span>
+          </div>
+          <div class="info-box-main">JR 特急 Lilac 39 号 · 5 车厢 10 号 D 座</div>
+          <div class="info-box-sub">已付特急券 ¥2,360（无纸化）。进出站刷 Suica/IC 卡扣基本车费 ¥3,080，无需换票。</div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-title">
+            <span>12/18 – 12/22（4晚 · 旭川）</span>
+            <span class="badge badge-ok">已订</span>
+          </div>
+          <div class="info-box-main">KOKO HOTEL 旭川站前</div>
+          <div class="info-box-sub">7-3112, Miyashitadori（JR 旭川站步行即达）</div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-title">
+            <span>12/22 – 12/23（1晚 · 新千岁机场）</span>
+            <span class="badge badge-warn">待订</span>
+          </div>
+          <div class="info-box-main">首选 Air Terminal Hotel（国内线 3F）</div>
+          <div class="info-box-sub">免接驳＋免费泡 4F 机场温泉＋含早；备选 Portom（国际线）或 ANA 皇冠 / 格兰露台。</div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-title">
+            <span>12/23 返程航班</span>
+            <span class="badge badge-ok">已订</span>
+          </div>
+          <div class="info-box-main">MM570 新千岁 10:00 → 成田 T1 11:50</div>
+          <div class="info-box-sub">转乘 MF816 成田 T1 14:55 → 厦门 18:25（中转约 3 小时）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asahikawa 3-Day Plan Fixes -->
+    <section class="card card-accent" id="asahikawa-fix">
+      <div class="section-label">旭川 3 天计划核对与修正（5 处关键改动）</div>
+      <ul class="fix-list">
+        <li class="fix-item">
+          <strong>1. 美瑛与富良野日期对调（防吃闭门羹）：</strong>12/20 是<strong>周日</strong>，美瑛<strong>四季之塔冬季周末休馆</strong>。已把<strong>富良野调至 12/20（周日）</strong>，<strong>美瑛调至 12/21（周一工作日）</strong>，四季之塔 8:30–17:00 正常开放。
+        </li>
+        <li class="fix-item">
+          <strong>2. 精灵露台晚上没有回程巴士：</strong>富良野站坐 Lavender 号 ¥260（非 ¥170）约 17 分钟到，但<strong>回程末班车 15:55 就发车</strong>。下午 4 点后看蓝调点灯＋逛森之时计（<strong>19:00 截单</strong>），回程需<strong>打车回富良野站</strong>（约 12 分钟，~¥2,550）。
+        </li>
+        <li class="fix-item">
+          <strong>3. 旭山动物园巴士涨价＋企鹅散步确认：</strong>2026 年 9 月起 41/47 路单程涨至 <strong>¥670</strong>（非 ¥500）；10:30 开园，坐 <strong>9:40–10:00</strong> 巴士即可（9 点走会在零下雪地干等 50 分钟）。企鹅散步视积雪“12 月下旬启动”，12/19 属于边缘日期，前一天看官网确认。
+        </li>
+        <li class="fix-item">
+          <strong>4. JR 富良野线最新票价：</strong>旭川→美瑛仍为 <strong>¥680</strong>；旭川→富良野调价后为 <strong>¥1,380</strong>（非 ¥1,040）。全线不支持 Suica，需买纸质票。
+        </li>
+        <li class="fix-item">
+          <strong>5. 冬季雪地徒步取舍：</strong>美瑛“孤独的圣诞树”雪路步行 30 分钟较辛苦，建议跳过或改用 39/42 路顺路看<strong>白金青池</strong>（买美瑛—白金一日券 ¥2,000）；北星山展望台冬季无缆车且禁入雪道，需绕行车行道，列为弹性备选。
+        </li>
+      </ul>
+    </section>
+
+    <!-- Day 1: 12/13 -->
+    <article class="card day-card" id="d1213" data-city="sapporo">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/13 周日 · 抵达札幌</h2>
+          <p class="day-theme">薄野入住 · 狸小路轻逛适应气温</p>
+        </div>
+        <span class="badge">札幌</span>
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title">抵达新千岁机场 → 札幌站 → 微笑酒店入住</div>
+          <div class="transit">🚃 JR 快速 Airport 约 37 分钟 → 🚇 南北线/东丰线约 5 分钟（或打车 10 分钟）</div>
+          <div class="stop-desc">放下行李换防滑鞋，熟悉酒店周边（南4条西1丁目）。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title">狸小路商店街 &amp; 薄野十字路口夜景</div>
+          <div class="transit">🚶 酒店步行 5–7 分钟</div>
+          <div class="stop-desc">有顶棚不怕下雪，可顺手买暖宝宝、防滑鞋套。</div>
+        </div>
+      </div>
+      <div class="food-box">
+        <div class="food-head">🍽️ 当日美食</div>
+        <ul class="food-list">
+          <li><strong>晚餐：</strong>薄野周边海鲜居酒屋或烤肉（步行 5 分钟内，首晚轻松吃）。</li>
+          <li><strong>宵夜：</strong>薄野特色收尾圣代（シメパフェ）或便利店北海道牛奶布丁。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Day 2: 12/14 -->
+    <article class="card day-card" id="d1214" data-city="sapporo">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/14 周一 · 札幌市区步行圈</h2>
+          <p class="day-theme">同片区串联 · 经典地标 + 啤酒园</p>
+        </div>
+        <span class="badge">札幌</span>
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">09:30</span> 二条市场</div>
+          <div class="transit">🚶 酒店步行 4–5 分钟</div>
+          <div class="stop-desc">逛海鲜早市，尝现切帝王蟹腿、烤扇贝或海鲜丼。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">11:00</span> 札幌电视塔 → 大通公园 → 时计台</div>
+          <div class="transit">🚶 市场步行 5–8 分钟到电视塔，景点间均步行 5 分钟内</div>
+          <div class="stop-desc">12 月大通公园有慕尼黑圣诞市集与白色灯树节，傍晚亮灯更有氛围。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">16:30</span> 札幌啤酒博物馆 &amp; 啤酒园</div>
+          <div class="transit">🚕 大通/薄野打车约 10–12 分钟（或东丰线至东区役所前站步行 10 分钟）</div>
+          <div class="stop-desc">红砖建筑雪景很出片；啤酒园晚餐建议提前官网预约（当日 12:00 截止）。</div>
+        </div>
+      </div>
+      <div class="food-box">
+        <div class="food-head">🍽️ 当日美食</div>
+        <ul class="food-list">
+          <li><strong>早午餐：</strong>二条市场「大矶」或「どんぶり茶屋」海鲜丼。</li>
+          <li><strong>晚餐：</strong>札幌啤酒园（开拓使馆 / Lilac 馆）生啤＋烤羊肉。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Day 3: 12/15 -->
+    <article class="card day-card" id="d1215" data-city="sapporo">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/15 周二 · 札幌滑雪 Day 1</h2>
+          <p class="day-theme">全天滑雪 · 17:30 东急 REI 下车直奔汤咖喱</p>
+        </div>
+        <span class="badge badge-booked">已订滑雪</span>
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">全天</span> 札幌市区滑雪行程</div>
+          <div class="stop-desc">约 17:30 返程下车点：<strong>札幌东急 REI 酒店</strong>（南4条西5丁目）。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">17:35</span> 下车直接吃晚饭，再沿南4条走回酒店</div>
+          <div class="transit">🚶 东急 REI → Suage+ 步行 1–2 分钟；饭后回微笑酒店步行 6–8 分钟</div>
+          <div class="stop-desc">17:30 刚好错开 18:30 晚高峰长队，滑完雪喝热汤咖喱最舒服。</div>
+        </div>
+      </div>
+      <div class="food-box">
+        <div class="food-head">🍽️ 当日美食（东急 REI 旁）</div>
+        <ul class="food-list">
+          <li><strong>首选晚餐：Soup Curry Suage+</strong>（南4条西5丁目 2F，下车走 2 分钟）。<strong>不可预约、仅现金/PayPay</strong>；备选隔壁 Suage 2。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Day 4: 12/16 -->
+    <article class="card day-card" id="d1216" data-city="sapporo">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/16 周三 · 小樽一日顺路游</h2>
+          <p class="day-theme">不走回头路 · 蓝色运河夜景</p>
+        </div>
+        <span class="badge">小樽</span>
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">10:00</span> 札幌站 → JR 小樽站 → 三角市场</div>
+          <div class="transit">🚃 JR 快速 Airport 最快 32 分钟（可刷 Suica）→ 🚶 出站左转 1–2 分钟</div>
+          <div class="stop-desc">先吃海鲜早午餐，避开中午排队。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">12:00</span> 小樽运河 → 堺町通商业街</div>
+          <div class="transit">🚶 市场下坡步行 10 分钟到运河 → 步行 5 分钟进堺町通（全长约 900 米）</div>
+          <div class="stop-desc">一路顺逛北一硝子、六花亭、北菓楼、LeTAO 本店、八音盒堂。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">16:00</span> 蓝调时刻看小樽运河亮灯 → 返程</div>
+          <div class="transit">🚶 堺町通南端步行 5–7 分钟至 <strong>JR 南小樽站</strong> → 🚃 JR 快速回札幌</div>
+          <div class="stop-desc">从南小樽站上车，省去顶雪爬坡走回小樽站。</div>
+        </div>
+      </div>
+      <div class="food-box">
+        <div class="food-head">🍽️ 当日美食</div>
+        <ul class="food-list">
+          <li><strong>午餐：</strong>三角市场「滝波食堂」自选海鲜丼。</li>
+          <li><strong>下午茶：</strong>LeTAO 本店双层芝士蛋糕、北菓楼泡芙。</li>
+          <li><strong>晚餐：</strong>小樽「政寿司」或回札幌吃烤串/拉面。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Day 5: 12/17 -->
+    <article class="card day-card" id="d1217" data-city="sapporo">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/17 周四 · 札幌滑雪 Day 2</h2>
+          <p class="day-theme">全天滑雪 · 17:30 东急 REI 下车吃成吉思汗</p>
+        </div>
+        <span class="badge badge-booked">已订滑雪</span>
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">全天</span> 札幌市区滑雪行程</div>
+          <div class="stop-desc">约 17:30 同样在<strong>札幌东急 REI 酒店</strong>下车。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">17:35</span> 顺路回酒店方向吃晚餐</div>
+          <div class="transit">🚶 东急 REI → 达摩 4.4 店步行 2–3 分钟 → 回微笑酒店步行 5 分钟</div>
+          <div class="stop-desc">正好在回酒店的直线上，吃完顺手打包次日退房行李。</div>
+        </div>
+      </div>
+      <div class="food-box">
+        <div class="food-head">🍽️ 当日美食（东急 REI 旁）</div>
+        <ul class="food-list">
+          <li><strong>首选晚餐：成吉思汗 达摩 4.4 店 / 4.4 二阶亭</strong>（炭烤小羊肉，<strong>4.4 二阶亭支持提前预约</strong>，4.4 本店现场排队）。</li>
+          <li><strong>备选：</strong>元祖拉面横丁（步行 3–5 分钟，18:30 前到少排队）。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Day 6: 12/18 -->
+    <article class="card day-card card-accent" id="d1218" data-city="sapporo">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/18 周五 · 札幌弹性半日 → JR 赴旭川</h2>
+          <p class="day-theme">轻松收尾札幌 · 晚班特急直达旭川</p>
+        </div>
+        <span class="badge badge-booked">JR 19:00</span>
+      </div>
+      <div class="ticket-strip">
+        <strong>已订车票：JR 特急 Lilac 39 号</strong> · 19:00 札幌发 → 20:25 旭川着 · <strong>5 车厢 10 号 D 座</strong> · 特急券 ¥2,360 已付（无二维码，刷 Suica 进出站自动扣基本车费 ¥3,080）。
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">10:00</span> 退房寄存行李（微笑酒店或札幌站储物柜）</div>
+          <div class="stop-desc">轻装逛半天，傍晚 18:15 前回到札幌站即可。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">11:00</span> 札幌弹性半日（二选一）</div>
+          <div class="transit">🚇 方案 A：圆山公园＋北海道神宫（东西线约 15 分钟）｜方案 B：札幌站大丸/Stellar Place 室内逛街</div>
+          <div class="stop-desc">看当天雪况与体力决定：天气好去神宫雪景，风雪大就留在札幌站地下街。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">19:00</span> 搭乘 JR Lilac 39 前往旭川</div>
+          <div class="transit">🚃 JR 特急 1 小时 25 分钟 → 🚶 旭川站步行 2 分钟至 KOKO HOTEL 入住</div>
+          <div class="stop-desc">19:00 车窗外全黑无风景，安心休息或吃铁路便当。</div>
+        </div>
+      </div>
+      <div class="food-box">
+        <div class="food-head">🍽️ 当日美食</div>
+        <ul class="food-list">
+          <li><strong>午餐：</strong>札幌站「根室花丸」回转寿司（JR Tower 6F，建议先拿号）。</li>
+          <li><strong>晚餐：</strong>札幌站提前买海鲜/和牛便当上车吃，或 20:30 抵旭川后站前吃拉面/大黑屋烤肉。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Day 7: 12/19 -->
+    <article class="card day-card" id="d1219" data-city="asahikawa">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/19 周六 · 旭川 Day 1：旭山动物园 + 上川神社</h2>
+          <p class="day-theme">冬季动物园重头戏 · 下午安静逛雪中神社</p>
+        </div>
+        <span class="badge">旭川</span>
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">09:40</span> 旭川站前 6 号站台乘巴士去旭山动物园</div>
+          <div class="transit">🚌 旭川电气轨道 41 / 47 路 · 约 40 分钟 · 单程 ¥670（备现金）</div>
+          <div class="stop-desc"><strong>修正：</strong>动物园 10:30 才开园，坐 9:40–10:00 的车刚好，无需 9 点出发在雪地久等。门票 ¥1,000 现场买免预约。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">10:30</span> 旭山动物园（10:30–14:00）</div>
+          <div class="stop-desc">重点逛企鹅馆、北极熊馆、海豹馆。若企鹅散步已开启，看 <strong>11:00</strong> 场次（另有一场 14:30）。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">14:40</span> 返回旭川站 → 上川神社</div>
+          <div class="transit">🚌 41/47 路回站 40 分钟 → 转公交 82 路约 20 分钟（或打车约 10 分钟）</div>
+          <div class="stop-desc">神乐冈公园内朱红社殿裹白雪，人少清净，注意 16:00 天黑前拍完。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">17:30</span> 站旁 AEON Mall 旭川站前逛街补给</div>
+          <div class="transit">🚶 与 JR 旭川站直连</div>
+        </div>
+      </div>
+      <div class="food-box">
+        <div class="food-head">🍽️ 当日美食</div>
+        <ul class="food-list">
+          <li><strong>晚餐首选：梅光轩 本店</strong>（旭川站步行 4 分钟，米其林推荐酱油拉面）或 <strong>成吉思汗 大黑屋 5 丁目店</strong>（步行 11 分钟，周六 15:00 开门建议早去）。</li>
+        </ul>
+      </div>
+      <div class="note">
+        <strong>企鹅散步提醒：</strong>官方标注“12 月下旬起视积雪深度启动”，12/19 处于刚启动边缘，出发前一晚看旭山动物园官网公告。
+      </div>
+    </article>
+
+    <!-- Day 8: 12/20 -->
+    <article class="card day-card card-accent" id="d1220" data-city="asahikawa">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/20 周日 · 旭川 Day 2：富良野一日往返</h2>
+          <p class="day-theme">已与美瑛对调 · 精灵露台蓝调点灯 + 森之时计</p>
+        </div>
+        <span class="badge badge-warn">已调日期</span>
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">10:00</span> JR 富良野线：旭川 → 富良野</div>
+          <div class="transit">🚃 约 1 小时 10–15 分钟 · 单程 ¥1,380（全自由席 · <strong>不支持 Suica，买纸质票</strong>）</div>
+          <div class="stop-desc">班次约 2 小时一班，前一晚务必查好去/回程发车时刻并截图。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">可选</span> 中富良野 · 北星山展望台（看雪况取舍）</div>
+          <div class="transit">🚃 中富良野站下车步行 20–25 分钟</div>
+          <div class="stop-desc"><strong>修正：</strong>冬季无缆车，且禁踩滑雪道下方薰衣草田，须沿车行道徒步上坡；雪深较耗体力，想轻松可直接跳过、午后再出发去富良野。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">14:13</span> 富良野站 → 精灵露台 &amp; 森之时计</div>
+          <div class="transit">🚌 富良野巴士 Lavender 号（14:13 或 15:38 发车）· 17 分钟 · <strong>¥260</strong></div>
+          <div class="stop-desc">冬季 12:00–20:45 开放免门票。先去尽头<strong>「森之时计」咖啡馆</strong>手磨咖啡看雪景（不可预约，<strong>19:00 最后点单</strong>），16:00 后看森林小木屋蓝调点灯。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">17:30</span> 返回富良野站 → JR 回旭川</div>
+          <div class="transit">🚕 <strong>打车回富良野站约 12 分钟（~¥2,550）</strong> → 🚃 JR 富良野线回旭川（推荐 19:16 发 / <strong>末班 20:47 发</strong>）</div>
+          <div class="stop-desc"><strong>重要修正：</strong>Lavender 号回富良野站末班车 <strong>15:55</strong> 就结束，看完点灯务必在王子酒店前台叫出租车回车站；最晚 20:15 前打车可赶 20:47 末班车（21:47 到旭川）。</div>
+        </div>
+      </div>
+      <div class="food-box">
+        <div class="food-head">🍽️ 当日美食</div>
+        <ul class="food-list">
+          <li><strong>午餐：</strong>富良野站前「唯我独尊」浓厚咖喱饭或「くまげら」和牛刺身饭。</li>
+          <li><strong>下午茶：</strong>森之时计咖啡馆（坐吧台可自己磨豆）。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Day 9: 12/21 -->
+    <article class="card day-card card-accent" id="d1221" data-city="asahikawa">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/21 周一 · 旭川 Day 3：美瑛一日往返</h2>
+          <p class="day-theme">周一工作日 · 四季之塔正常开放 + 白须瀑布</p>
+        </div>
+        <span class="badge badge-ok">四季之塔开放</span>
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">09:30</span> JR 富良野线：旭川 → 美瑛</div>
+          <div class="transit">🚃 约 35–40 分钟 · 单程 ¥680（全自由席 · <strong>不支持 Suica，买纸质票</strong>）</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">10:20</span> 美瑛四季之塔（美瑛町役场旁）</div>
+          <div class="transit">🚶 美瑛站步行 7–10 分钟</div>
+          <div class="stop-desc">免费登塔 360° 俯瞰雪中小镇与十胜岳连峰。冬季仅工作日 8:30–17:00 开放，放周一完美避坑。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">12:30</span> 白须瀑布（可顺路加白金青池）</div>
+          <div class="transit">🚌 美瑛站前 道北巴士 39 / 42 路 · 26 分钟 · 单程 ¥900（现金；若加青池可买美瑛—白金一日券 ¥2,000）</div>
+          <div class="stop-desc">下车走 3 分钟到蓝河桥看蓝绿瀑布与冰挂，桥面结冰很滑慢走。<strong>回程末班约 16:51</strong>，提前截图时刻表。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">建议跳过</span> 孤独的圣诞树（美马牛站）</div>
+          <div class="stop-desc">美马牛站冬季步行单程 30 分钟且路窄积雪、严禁踏入农田；不包车建议跳过，留时间给白金青池或美瑛小镇咖啡馆。美瑛回旭川傍晚 JR：17:39、<strong>18:05、18:40</strong>、19:54、<strong>末班 21:19</strong>。</div>
+        </div>
+      </div>
+      <div class="food-box">
+        <div class="food-head">🍽️ 当日美食</div>
+        <ul class="food-list">
+          <li><strong>午餐：</strong>美瑛站旁「じゅんぺい（纯平）」炸虾丼 或「大丸」美瑛咖喱乌冬。</li>
+          <li><strong>晚餐：</strong>回旭川吃「青叶」酱油拉面（若 17:30 前到）或「山头火」总店。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Day 10: 12/22 -->
+    <article class="card day-card" id="d1222" data-city="airport">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/22 周二 · 旭川 → 新千岁机场半日逛吃</h2>
+          <p class="day-theme">下午扫货吃甜品 · 晚上 4F 泡天然温泉</p>
+        </div>
+        <span class="badge badge-warn">酒店待订</span>
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">10:00</span> 旭川退房 · 上午弹性补逛</div>
+          <div class="stop-desc">和平通买物公园/永旺轻松晃晃，或补吃前几天没吃到的旭川拉面。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">12:30</span> 南下前往新千岁机场（约 15:00–16:00 抵达）</div>
+          <div class="transit">🚌 方案 A：大雪号直达巴士（约 2h45m · ¥4,500 · 需预约，免换乘）｜🚃 方案 B：JR 特急到札幌 (1h25m) + 快速 Airport (37m)</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">16:00</span> 国内线 2F–3F 逛吃扫货（商店多 20:00 关门）</div>
+          <div class="stop-desc">2F 伴手礼甜品街（六花亭/LeTAO/KINOTOYA 芝士塔/美瑛玉米面包/霜淇淋）＋ 3F Royce' 巧克力世界。注：哆啦A梦乐园已闭馆、室外展望台冬季关闭。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">20:30</span> 4F 新千岁机场温泉（营业至次日 9:00）</div>
+          <div class="stop-desc">住 Air Terminal Hotel 免费泡（单买 ¥2,600）。<strong>凌晨 1:00 前离馆不收深夜费</strong>。</div>
+        </div>
+      </div>
+      <div class="food-box">
+        <div class="food-head">🍽️ 当日美食</div>
+        <ul class="food-list">
+          <li><strong>下午茶：</strong>2F 现打北海道牛奶霜淇淋、KINOTOYA 现烤芝士塔。</li>
+          <li><strong>晚餐：</strong>3F「北海道拉面道场」（一幻鲜虾拉面等）或豚丼、海鲜丼（约 20:30 截单）。</li>
+        </ul>
+      </div>
+      <div class="note">
+        <strong>12/22 住宿备忘：</strong>首选国内线 3F <strong>Air Terminal Hotel</strong>（约 ¥1,350，免接驳＋送温泉＋含早）；备选国际线 <strong>Portom</strong>（约 ¥2,150）或千岁市区 <strong>ANA 皇冠</strong>（早班 8:00 接驳车需预约）/ <strong>格兰露台</strong>（约 ¥380，17–23 点每整点接驳）。
+      </div>
+    </article>
+
+    <!-- Day 11: 12/23 -->
+    <article class="card day-card" id="d1223" data-city="airport">
+      <div class="day-head">
+        <div>
+          <h2 class="day-date">12/23 周三 · 返程归国</h2>
+          <p class="day-theme">新千岁 → 东京成田 T1 → 厦门</p>
+        </div>
+        <span class="badge badge-ok">已订航班</span>
+      </div>
+      <div class="ticket-strip">
+        <strong>10:00 MM570</strong>（乐桃 · 新千岁国内线 → 成田 T1 11:50）→ <strong>14:55 MF816</strong>（厦航 · 成田 T1 → 厦门 18:25）
+      </div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">08:30</span> 抵达新千岁国内线办理托运值机</div>
+          <div class="stop-desc">乐桃国内线值机通常起飞前 30 分钟截止，住航站楼内下楼即到；住市区酒店请乘 8:00 前接驳车。</div>
+        </div>
+        <div class="stop">
+          <div class="stop-title"><span class="stop-time">11:50</span> 抵成田 T1 → 取行李 → 办理国际线值机出境</div>
+          <div class="stop-desc">同在 T1，3 小时中转充裕，但留意乐桃与厦航为非联程，需先取行李再重新托运。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Checklist -->
+    <section class="card" id="checklist">
+      <div class="section-label">出发前必做清单（可点击勾选）</div>
+      <div class="check-list" id="checkList">
+        <label class="check-item"><input type="checkbox" /> <span>预订 12/22 新千岁机场酒店（航站楼内 12 月下旬易满房）</span></label>
+        <label class="check-item"><input type="checkbox" /> <span>准备充足日元现金（旭山动物园巴士 ¥670、美瑛 39/42 路 ¥900、Suage+ 均需现金）</span></label>
+        <label class="check-item"><input type="checkbox" /> <span>提前预约 12/14 札幌啤酒园晚餐 / 12/17 达摩 4.4 二阶亭</span></label>
+        <label class="check-item"><input type="checkbox" /> <span>12/18 前一晚查看旭山动物园企鹅散步是否已正式启动</span></label>
+        <label class="check-item"><input type="checkbox" /> <span>12/19、12/20 晚把次日 JR 富良野线 &amp; 美瑛/富良野巴士时刻表截图存手机</span></label>
+        <label class="check-item"><input type="checkbox" /> <span>若 12/22 坐大雪号直达新千岁机场，提前网上预约座位</span></label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      数据核实时间：2026-12-08 · 班次与冬季开放请以出发前一日官方公告为准
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      toggleBtn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+      });
+
+      const filters = document.querySelectorAll("#cityFilters .pill");
+      const dayCards = document.querySelectorAll(".day-card");
+      filters.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filters.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+          dayCards.forEach((card) => {
+            card.classList.toggle("hidden", f !== "all" && card.dataset.city !== f);
+          });
+        });
+      });
+
+      document.querySelectorAll("#checkList input[type='checkbox']").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
