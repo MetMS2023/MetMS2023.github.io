@@ -10,7 +10,7 @@ window.AI_VIDEOS = [
     category: "explainer",
     date: "2026-12-08",
     duration: "04:41",
-    url: "https://www.youtube.com/watch?v=5-1b7PHVqEM",
+    url: "https://www.bilibili.com/video/BV1d1CFz9EXn",
     zh: {
       title: "潜在推理与循环 Transformer 架构",
       desc: "动画拆解潜在空间推理与循环 Transformer：为什么自然语言思维链存在表征瓶颈、Prelude→循环核心→Coda 三明治架构、SMELT 算力对齐缩放律、端到端稳定性与 KV-Cache 工程，以及 2026 前沿混合推理范式。"
