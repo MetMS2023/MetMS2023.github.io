@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AI & LLM 持续更新词汇表：涵盖机器学习基础、Transformer 核心架构、现代开源大模型优化、训练与推理、测试时推理与 Agent 技能。" />
+  <title>AI &amp; LLM Glossary · 知识收藏</title>
+  <script>
+    (() => {
+      const saved = (() => { try { return localStorage.getItem("glossary-theme"); } catch { return null; } })();
+      const theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --surface-soft: #f0eee9;
+      --text: #182834;
+      --muted: #5a6d7a;
+      --soft: #7b8c98;
+      --line: #dde4e8;
+      --line-strong: #c2cfd6;
+      --accent: #9b4f72;
+      --accent-soft: rgba(155, 79, 114, 0.10);
+      --accent-fg: #ffffff;
+      --code-bg: #f3eff2;
+      --code-fg: #7a2e52;
+      --shadow: 0 10px 30px rgba(24, 40, 52, 0.06);
+      --c1: #2b6cb0; --c1-bg: rgba(43, 108, 176, 0.10);
+      --c2: #9b4f72; --c2-bg: rgba(155, 79, 114, 0.10);
+      --c3: #0f766e; --c3-bg: rgba(15, 118, 110, 0.10);
+      --c4: #b45309; --c4-bg: rgba(180, 83, 9, 0.10);
+      --c5: #6d28d9; --c5-bg: rgba(109, 40, 217, 0.10);
+      --c6: #be123c; --c6-bg: rgba(190, 18, 60, 0.10);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f1820;
+      --surface: #16232d;
+      --surface-soft: #1d2d39;
+      --text: #e6eff4;
+      --muted: #a3b7c4;
+      --soft: #7990a0;
+      --line: #283b48;
+      --line-strong: #395364;
+      --accent: #e08daf;
+      --accent-soft: rgba(224, 141, 175, 0.14);
+      --accent-fg: #131c24;
+      --code-bg: #241e27;
+      --code-fg: #f0adc8;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --c1: #63b3ed; --c1-bg: rgba(99, 179, 237, 0.14);
+      --c2: #e08daf; --c2-bg: rgba(224, 141, 175, 0.14);
+      --c3: #5eead4; --c3-bg: rgba(94, 234, 212, 0.13);
+      --c4: #fbbf24; --c4-bg: rgba(251, 191, 36, 0.13);
+      --c5: #c4b5fd; --c5-bg: rgba(196, 181, 253, 0.14);
+      --c6: #fda4af; --c6-bg: rgba(253, 164, 175, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: min(100% - 32px, 1080px);
+      margin: 0 auto;
+      padding: 28px 0 88px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .crumb {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .crumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .crumb a:hover { text-decoration: underline; }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 26px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font: 700 0.76rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 12px 0 0;
+      font: 700 clamp(2rem, 5vw, 3.2rem)/1.12 Georgia, "Songti SC", "Noto Serif SC", serif;
+      letter-spacing: -0.025em;
+    }
+    .subtitle {
+      margin: 14px 0 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .stats strong { color: var(--text); font-weight: 600; }
+
+    /* Controls (sticky) */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 14px 0 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 11px 38px 11px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--soft);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-soft);
+      color: var(--muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      line-height: 1;
+    }
+    .clear-btn.visible { display: inline-flex; }
+    .match-count {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--text); }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .pill .cnt {
+      font-size: 0.72rem;
+      opacity: 0.82;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Section */
+    .section {
+      margin-top: 34px;
+    }
+    .section.hidden { display: none; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      font: 700 0.75rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font: 700 1.32rem/1.3 Georgia, "Songti SC", "Noto Serif SC", serif;
+    }
+    .sec-source {
+      font-size: 0.78rem;
+      color: var(--soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--sec-color, var(--accent));
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform .16s ease, border-color .16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--sec-color, var(--accent));
+    }
+    .card.hidden { display: none; }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .term-pill {
+      display: inline-block;
+      margin: 0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--sec-bg, var(--accent-soft));
+      border: 1px solid color-mix(in srgb, var(--sec-color, var(--accent)) 22%, transparent);
+      color: var(--sec-color, var(--accent));
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.915rem;
+      color: var(--muted);
+    }
+    .card strong { color: var(--text); font-weight: 600; }
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    mark {
+      background: rgba(250, 204, 21, 0.36);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Section accent colors */
+    .s1 { --sec-color: var(--c1); --sec-bg: var(--c1-bg); }
+    .s2 { --sec-color: var(--c2); --sec-bg: var(--c2-bg); }
+    .s3 { --sec-color: var(--c3); --sec-bg: var(--c3-bg); }
+    .s4 { --sec-color: var(--c4); --sec-bg: var(--c4-bg); }
+    .s5 { --sec-color: var(--c5); --sec-bg: var(--c5-bg); }
+    .s6 { --sec-color: var(--c6); --sec-bg: var(--c6-bg); }
+    .s1 .sec-num { background: var(--c1-bg); color: var(--c1); }
+    .s2 .sec-num { background: var(--c2-bg); color: var(--c2); }
+    .s3 .sec-num { background: var(--c3-bg); color: var(--c3); }
+    .s4 .sec-num { background: var(--c4-bg); color: var(--c4); }
+    .s5 .sec-num { background: var(--c5-bg); color: var(--c5); }
+    .s6 .sec-num { background: var(--c6-bg); color: var(--c6); }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      margin-top: 24px;
+    }
+    .empty.visible { display: block; }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--soft);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .wrap { padding-top: 18px; }
+      .hero { padding: 28px 0 20px; }
+      .cards { grid-template-columns: 1fr; }
+      .search-row { flex-direction: column; align-items: stretch; }
+      .match-count { text-align: right; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="crumb">
+        <a href="../">首页</a> · <a href="./">知识收藏</a> · AI &amp; LLM Glossary
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="切换浅色或深色主题">
+        <span id="themeIcon">◐</span><span id="themeLabel">切换主题</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">AI &amp; LLM STUDY GLOSSARY · LIVING EDITION</div>
+      <h1>AI 与大语言模型核心词汇表</h1>
+      <p class="subtitle">
+        伴随学习持续生长的个人概念索引——覆盖机器学习基础、Transformer 内部机制、现代开源架构、训练与推理系统、测试时推理以及 Agent 技能演化。
+      </p>
+      <div class="stats">
+        <span>共 <strong id="totalTerms">0</strong> 个词条</span>
+        <span>·</span>
+        <span><strong>6</strong> 大知识模块</span>
+        <span>·</span>
+        <span>最后更新 <strong>2026-12-10</strong></span>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索中英文术语或关键词（如 MoE、KV、权重绑定、AttnRes、归一化）..." autocomplete="off" />
+          <button class="clear-btn" id="clearBtn" type="button" title="清空">×</button>
+        </div>
+        <div class="match-count" id="matchCount"></div>
+      </div>
+      <div class="pills" id="filterPills" role="tablist" aria-label="按模块筛选"></div>
+    </div>
+
+    <main id="glossaryRoot"></main>
+    <div class="empty" id="emptyState">没有找到匹配的词条，试试换个英文缩写或中文关键词。</div>
+
+    <footer>
+      <span>Sources: Study Chat + <code>metms2023.github.io/ai-learning/</code> &amp; <code>ai-videos/</code></span>
+      <a href="./">← 返回知识收藏</a>
+    </footer>
+  </div>
+
+  <script>
+    const GLOSSARY = [
+      {
+        id: "s1",
+        num: "01",
+        title: "Machine Learning Foundations",
+        zhTitle: "机器学习基础",
+        source: "Andrew Ng Specialization Notes",
+        terms: [
+          {
+            term: "Supervised / Unsupervised / Reinforcement Learning",
+            zh: "监督 / 无监督 / 强化学习",
+            desc: "Learning from labeled examples (predicting outputs), unlabeled data (finding structure), or trial-and-error rewards in an environment."
+          },
+          {
+            term: "Linear & Logistic Regression",
+            zh: "线性与逻辑回归",
+            desc: "Linear regression predicts continuous values (<code>f(x) = wx + b</code>); logistic regression passes the linear score (<strong>logit</strong> <code>z</code>) through a <strong>sigmoid</strong> function to output a classification probability."
+          },
+          {
+            term: "Loss, Cost (J), & Gradient Descent",
+            zh: "损失、代价与梯度下降",
+            desc: "<strong>Loss</strong> measures error on one example; <strong>Cost (J)</strong> averages loss across the dataset; <strong>Gradient Descent</strong> iteratively nudges weights downhill along the negative gradient to minimize cost."
+          },
+          {
+            term: "Bias vs. Variance (Underfitting vs. Overfitting)",
+            zh: "偏差与方差",
+            desc: "High <strong>bias</strong> (underfitting) means the model is too simple to capture the pattern; high <strong>variance</strong> (overfitting) means it memorizes training noise and fails to generalize."
+          },
+          {
+            term: "Regularization (λ)",
+            zh: "正则化",
+            desc: "Adds a penalty for large weights to discourage overfitting and improve generalization."
+          },
+          {
+            term: "Train / Cross-Validation / Test Sets",
+            zh: "训练 / 验证 / 测试集",
+            desc: "Separate data splits used to fit parameters, tune model/hyperparameter choices, and measure final unbiased performance."
+          },
+          {
+            term: "Precision, Recall, & F1 Score",
+            zh: "精确率、召回率与 F1",
+            desc: "Classification metrics for imbalanced data—<strong>Precision</strong> is accuracy of positive predictions, <strong>Recall</strong> is fraction of actual positives caught, and <strong>F1</strong> is their harmonic mean."
+          },
+          {
+            term: "Neural Network (MLP) vs. Decision Trees & Ensembles",
+            zh: "神经网络与树集成",
+            desc: "Neural networks stack layers of learned weights (input → hidden → output); decision trees split features by <strong>Information Gain</strong>, and <strong>Tree Ensembles</strong> (<strong>Random Forest</strong>, <strong>Boosting / XGBoost</strong>) combine many trees for stability and accuracy."
+          },
+          {
+            term: "K-means Clustering & Anomaly Detection",
+            zh: "K-means 聚类与异常检测",
+            desc: "Unsupervised methods for grouping unlabeled points into <code>K</code> clusters or flagging rare/unusual data points."
+          },
+          {
+            term: "Recommender Systems & PCA",
+            zh: "推荐系统与主成分分析",
+            desc: "Predicting user–item affinity via <strong>Collaborative Filtering</strong>, <strong>Content-Based</strong>, or dual neural encoders (<strong>Two-Tower</strong>); <strong>PCA</strong> compresses high-dimensional features while preserving maximum variance."
+          },
+          {
+            term: "RL Basics (State, Action, Reward, Policy π, Return, γ)",
+            zh: "强化学习基础要素",
+            desc: "An agent observes a <strong>State</strong>, picks an <strong>Action</strong> via a <strong>Policy π(a|s)</strong>, receives a <strong>Reward</strong>, and aims to maximize discounted cumulative <strong>Return</strong> (weighted by discount factor <code>γ</code>)."
+          },
+          {
+            term: "Q-function Q(s,a), Bellman Equation, & DQN",
+            zh: "Q 函数、贝尔曼方程与 DQN",
+            desc: "<code>Q(s,a)</code> estimates total future return from taking action <code>a</code> in state <code>s</code>; the <strong>Bellman Equation</strong> decomposes it into immediate reward plus best next-state value; <strong>DQN</strong> approximates <code>Q*</code> with a neural network stabilized by <strong>Experience Replay</strong>, a <strong>Target Network</strong>, and <strong>ε-greedy</strong> exploration."
+          }
+        ]
+      },
+      {
+        id: "s2",
+        num: "02",
+        title: "LLM Foundations & Core Transformer",
+        zhTitle: "大模型基础与 Transformer 核心",
+        source: "Study Chat",
+        terms: [
+          {
+            term: "Token & Subword Tokenization (BPE)",
+            zh: "分词与子词切分",
+            desc: "Splitting text into reusable subword chunks (e.g. <code>\"unhappiness\" → [\"un\", \"happi\", \"ness\"]</code>) mapped to integer IDs via <strong>Byte Pair Encoding (BPE)</strong>. Balances vocabulary size (~50k–200k) and sequence length, though token-level views can make character-level tasks harder."
+          },
+          {
+            term: "Transformer Core Components",
+            zh: "Transformer 核心组件",
+            desc: "<strong>Embedding</strong> (maps tokens to vectors), <strong>Attention</strong> (retrieves/mixes context across tokens via Q, K, V), <strong>Normalization</strong> (stabilizes activations), <strong>MLP</strong> (processes per-token features), and <strong>Residual Connection</strong> (<code>output = input + module(input)</code> for stable deep training)."
+          },
+          {
+            term: "Multi-Head Causal Self-Attention (W_Q, W_K, W_V, W_O) & Dynamic Attention Weights",
+            zh: "多头因果自注意力与动态权重",
+            desc: "In decoder LLMs, tokens attend only to themselves and earlier tokens across multiple parallel heads. The projection matrices (<code>W<sub>Q</sub>, W<sub>K</sub>, W<sub>V</sub>, W<sub>O</sub></code>) are fixed learned parameters, while the <strong>attention weights</strong> (Softmax scores) are computed dynamically per input context—acting as <strong>short-term working memory</strong> across tokens."
+          },
+          {
+            term: "Feed-Forward Network (FFN / MLP) & SwiGLU (W_up, W_gate, W_down)",
+            zh: "前馈网络与 SwiGLU 神经元层",
+            desc: "Per-token classic neuron layers (<code>linear + nonlinear activation</code>) that expand, gate/filter, and project back down (<code>W<sub>up</sub>, W<sub>gate</sub>, W<sub>down</sub></code> in modern SwiGLU LLMs). Functions like a static key-value knowledge store (<strong>long-term memory</strong>) and usually holds ~2× as many parameters as the Attention sub-layer."
+          },
+          {
+            term: "Embedding Table, LM Head (Unembedding), & Weight Tying",
+            zh: "词嵌入表、输出头与权重绑定",
+            desc: "The <strong>Tokenizer</strong> assigns fixed integer IDs that index rows of the trained <strong>Embedding</strong> table; at output, the <strong>LM Head</strong> scores the final vector against every vocabulary token to predict the next token. Small models (≤3B) often share one table (<strong>Weight Tying</strong> / <code>tie_word_embeddings</code>) to save parameters, whereas larger models (≥7B) use two separate tables for better expressiveness."
+          },
+          {
+            term: "Normalization vs. Regularization",
+            zh: "归一化 vs. 正则化",
+            desc: "<strong>Normalization</strong> (<code>LayerNorm</code>, <code>RMSNorm</code>, <code>BatchNorm</code>) rescales and stabilizes activation distributions inside the network for smooth training; <strong>Regularization</strong> (<code>L1/L2 Weight Decay</code>, <code>Dropout</code>, <code>Early Stopping</code>) constrains model complexity to prevent overfitting. Note: <code>L2 Normalization</code> scales a vector to unit length, whereas <code>L2 Regularization</code> adds a weight-size penalty to the loss."
+          },
+          {
+            term: "Forward Propagation, Backpropagation, & Optimizer Update",
+            zh: "前向传播、反向传播与优化器更新",
+            desc: "The core training loop: compute predictions (forward), calculate loss, propagate error gradients backward (backprop), and update weights (optimizer)."
+          }
+        ]
+      },
+      {
+        id: "s3",
+        num: "03",
+        title: "Modern Open-Source Architecture & Efficiency",
+        zhTitle: "现代开源架构与效率优化",
+        source: "Study Chat + ai-videos/",
+        terms: [
+          {
+            term: "MoE (Mixture of Experts) — Dense vs. Sparse MoE",
+            zh: "稠密与稀疏混合专家",
+            desc: "Splits feed-forward layers into multiple \"expert\" sub-networks. <strong>Dense MoE</strong> runs all experts; <strong>Sparse MoE</strong> (standard in modern LLMs) uses a router to activate only a small subset per token, decoupling total parameter capacity from active compute."
+          },
+          {
+            term: "Fine-Grained Routing",
+            zh: "细粒度路由",
+            desc: "Splitting MoE capacity into many small specialists (64–256+, ~3–10% active, as in DeepSeek-V3 / Qwen3) instead of a few large experts (like Mixtral 8×7B) for sharper specialization."
+          },
+          {
+            term: "Shared Experts",
+            zh: "共享专家",
+            desc: "Always-active experts in a Sparse MoE layer (popularized by DeepSeek) that handle common grammar and world knowledge so routed specialists don't duplicate it."
+          },
+          {
+            term: "N-gram Embedding & Storage Offloading",
+            zh: "N-gram 查表与存储卸载",
+            desc: "Massive lookup tables for multi-token phrases (e.g., <strong>Gemma 3n</strong>, <strong>DeepSeek Engram</strong>) offloaded from GPU VRAM to cheaper CPU RAM/storage—boosting factual capacity at near-zero compute cost."
+          },
+          {
+            term: "Hybrid Attention (Gated DeltaNet + Quadratic Attention)",
+            zh: "混合注意力架构",
+            desc: "Mixing fast <strong>linear-time state-space/recurrent layers</strong> (fixed-size compressed state) with occasional <strong>full quadratic (O(n²)) attention layers</strong> for exact long-context recall (MIT, NVIDIA, Qwen)."
+          },
+          {
+            term: "Sliding-Window Attention",
+            zh: "滑动窗口注意力",
+            desc: "Restricting attention to a fixed local window of recent tokens—fast and bounded in memory, but older context falls out."
+          },
+          {
+            term: "MTP (Multi-Token Prediction) & Speculative Decoding",
+            zh: "多词预测与投机解码",
+            desc: "Training heads to predict 2–4 future tokens at once (Meta, DeepSeek, Qwen). Improves planning during training and enables built-in <strong>speculative decoding</strong> (drafting + parallel verification) during inference."
+          },
+          {
+            term: "Attention Residuals (AttnRes) & Block AttnRes (Kimi)",
+            zh: "注意力残差（月之暗面）",
+            desc: "Replaces fixed uniform residual accumulation (<code>h<sub>l</sub> = Σ v<sub>i</sub></code>) with <strong>depth-wise softmax attention</strong> (<code>h<sub>l</sub> = Σ α<sub>i→l</sub> v<sub>i</sub></code>) using a learned per-layer pseudo-query, letting each layer selectively weight earlier layers. <strong>Block AttnRes</strong> groups layers into blocks to cut memory/communication from <code>O(Ld)</code> to <code>O(Nd)</code>, mitigating <strong>PreNorm dilution</strong> and balancing depth gradients."
+          }
+        ]
+      },
+      {
+        id: "s4",
+        num: "04",
+        title: "LLM Training, RL, & Serving",
+        zhTitle: "大模型训练、强化学习与推理服务",
+        source: "llm-training-rl-inference/ + ai-videos/",
+        terms: [
+          {
+            term: "Pre-training vs. Post-training (SFT, RLHF, RL)",
+            zh: "预训练与后训练",
+            desc: "<strong>Pre-training</strong> builds broad capabilities via next-token prediction; <strong>SFT</strong> imitates ideal demonstrations; <strong>RLHF / On-policy RL</strong> lets the current model generate answers and updates weights using human or verifiable rewards."
+          },
+          {
+            term: "Rollouts (Sampled Trajectories)",
+            zh: "采样轨迹",
+            desc: "Fresh answers/action sequences generated by the current policy during <strong>on-policy RL</strong> so rewards reflect the model's up-to-date behavior."
+          },
+          {
+            term: "PPO vs. GRPO",
+            zh: "PPO 与 GRPO 算法",
+            desc: "RL algorithms that turn rewards into weight updates by comparing against a baseline—<strong>PPO</strong> compares against a learned expected score (critic/value model), while <strong>GRPO</strong> compares answers against other samples in the same group (no critic needed)."
+          },
+          {
+            term: "RL Training–Inference Integration",
+            zh: "RL 训推一体架构",
+            desc: "System architecture coordinating an <strong>inference engine</strong> (generating rollouts), <strong>environment/reward verification</strong>, and a <strong>trainer</strong> (updating weights and syncing them back) to minimize GPU idle time."
+          },
+          {
+            term: "KV Cache, PagedAttention (vLLM), & RadixAttention (SGLang)",
+            zh: "KV 缓存与显存调度",
+            desc: "<strong>KV Cache</strong> stores past attention keys/values to avoid recomputation; <strong>PagedAttention</strong> manages KV cache like virtual memory pages to cut waste; <strong>RadixAttention</strong> shares common prompt prefixes via a prefix tree with <strong>LRU eviction</strong>."
+          },
+          {
+            term: "Prefill vs. Decode, Chunked Prefill, PD Disaggregation, & Quantization",
+            zh: "预填充、解码分离与量化",
+            desc: "<strong>Prefill</strong> processes the prompt in parallel (compute-bound); <strong>Decode</strong> generates tokens one by one (memory-bandwidth-bound). <strong>Chunked Prefill</strong> and <strong>PD Disaggregation</strong> separate/balance them across GPUs; <strong>Quantization</strong> stores weights/activations in lower precision (e.g. FP8/INT4) to save VRAM and boost speed."
+          }
+        ]
+      },
+      {
+        id: "s5",
+        num: "05",
+        title: "Test-Time Reasoning & Test-Time Training",
+        zhTitle: "测试时推理与测试时训练",
+        source: "recurrent-depth-latent-reasoning/ + test-time-training/",
+        terms: [
+          {
+            term: "Test-Time Compute & Explicit Reasoning (CoT, Long CoT, Self-Consistency)",
+            zh: "测试时算力与显式思维链",
+            desc: "Spending extra compute at inference by generating visible reasoning tokens (<strong>Chain-of-Thought / Long CoT</strong>) or sampling/searching multiple paths (<strong>Self-Consistency</strong>)."
+          },
+          {
+            term: "Latent Reasoning",
+            zh: "隐空间推理",
+            desc: "Continuing computation inside continuous hidden states rather than emitting visible natural-language tokens."
+          },
+          {
+            term: "Vertical Latent Recurrence / Recurrent Depth (Looped Transformer)",
+            zh: "纵向循环深度",
+            desc: "Decoupling parameter depth from compute depth using a <strong>Prelude → Shared Recurrent Core (looped R times) → Coda</strong> sandwich architecture (related to Universal Transformer)."
+          },
+          {
+            term: "Horizontal Latent Recurrence (Continuous Thoughts — Coconut, CODI)",
+            zh: "横向连续思考",
+            desc: "Advancing across multiple latent \"thought\" positions in continuous vector space instead of discrete words."
+          },
+          {
+            term: "Non-Semantic Token Compute (Pause / Filler Tokens)",
+            zh: "非语义占位算力 Token",
+            desc: "Adding extra non-language token positions (e.g. <code>[Pause]</code>) to give the model extra forward-pass compute without outputting text."
+          },
+          {
+            term: "Monitorability",
+            zh: "推理可监控性",
+            desc: "The ability to inspect and govern a model's reasoning process—harder when reasoning moves from visible text into latent hidden states."
+          },
+          {
+            term: "Test-Time Training (TTT / TTT-E2E)",
+            zh: "测试时训练",
+            desc: "Updating a subset of model weights (e.g. dynamic MLPs in the final quarter of blocks) via mini-batch gradient steps during inference as temporary session state, paired with a <strong>Static Standard MLP</strong> for stability."
+          },
+          {
+            term: "Inner Loop vs. Outer Loop (Meta-Learning)",
+            zh: "内循环与外循环（元学习）",
+            desc: "In TTT, the <strong>inner loop</strong> updates weights on the spot while reading a sequence; the <strong>outer loop</strong> meta-learns initial weights (using \"gradients of gradients\") so inner-loop updates stay helpful."
+          },
+          {
+            term: "LoRA (Low-Rank Adaptation)",
+            zh: "低秩微调",
+            desc: "A parameter-efficient adaptation method adding small low-rank matrices (<code>W + A × B</code>) to frozen base weights <code>W</code>."
+          }
+        ]
+      },
+      {
+        id: "s6",
+        num: "06",
+        title: "Agent Skills & Self-Improvement",
+        zhTitle: "Agent 技能与自我演化",
+        source: "agent-skill-learning/",
+        terms: [
+          {
+            term: "Agent Skill (SKILL.md)",
+            zh: "智能体技能文档",
+            desc: "Composable, portable, context-efficient procedural instructions that an agent discovers, matches, loads, and executes on demand."
+          },
+          {
+            term: "Hermes & skill_manage",
+            zh: "技能自管理闭环",
+            desc: "Self-managed agent skill lifecycle where an agent saves or patches skills from successful workflows, recovered failures, user corrections, or explicit <code>/learn</code> commands."
+          },
+          {
+            term: "Microsoft SkillOpt & Held-Out Tasks",
+            zh: "文本空间技能优化与留出验证",
+            desc: "A disciplined text-space optimization loop (<strong>Rollout → Reflect → Bounded Edit → Validation Gate</strong>) that only accepts candidate skill edits if they improve scores on unseen <strong>held-out tasks</strong>."
+          }
+        ]
+      }
+    ];
+
+    const root = document.getElementById("glossaryRoot");
+    const pillsEl = document.getElementById("filterPills");
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const matchCountEl = document.getElementById("matchCount");
+    const emptyState = document.getElementById("emptyState");
+    const totalTermsEl = document.getElementById("totalTerms");
+
+    let activeCategory = "all";
+    const totalCount = GLOSSARY.reduce((sum, s) => sum + s.terms.length, 0);
+    totalTermsEl.textContent = totalCount;
+
+    function buildPills() {
+      const items = [
+        { id: "all", label: "全部", count: totalCount },
+        ...GLOSSARY.map(s => ({ id: s.id, label: `${s.num} ${s.zhTitle}`, count: s.terms.length }))
+      ];
+      pillsEl.innerHTML = items.map(it =>
+        `<button class="pill${it.id === activeCategory ? " active" : ""}" data-cat="${it.id}" type="button">
+          <span>${it.label}</span><span class="cnt">${it.count}</span>
+        </button>`
+      ).join("");
+      pillsEl.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          pillsEl.querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+    }
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightHTML(html, query) {
+      if (!query) return html;
+      const re = new RegExp(`(${escapeRegExp(query)})`, "gi");
+      return html.replace(/(<[^>]+>)|([^<]+)/g, (_, tag, text) =>
+        tag ? tag : text.replace(re, "<mark>$1</mark>")
+      );
+    }
+
+    function render() {
+      const q = searchInput.value.trim();
+      const ql = q.toLowerCase();
+      clearBtn.classList.toggle("visible", q.length > 0);
+
+      let shown = 0;
+      const htmlParts = [];
+
+      for (const sec of GLOSSARY) {
+        if (activeCategory !== "all" && activeCategory !== sec.id) continue;
+        const matched = sec.terms.filter(t => {
+          if (!ql) return true;
+          const plain = `${t.term} ${t.zh} ${t.desc.replace(/<[^>]+>/g, "")}`.toLowerCase();
+          return plain.includes(ql);
+        });
+        if (matched.length === 0) continue;
+        shown += matched.length;
+
+        const cardsHtml = matched.map(t => `
+          <article class="card">
+            <div class="card-top">
+              <h3 class="term-pill">${highlightHTML(t.term, q)}</h3>
+            </div>
+            <p>${highlightHTML(t.desc, q)}</p>
+          </article>
+        `).join("");
+
+        htmlParts.push(`
+          <section class="section ${sec.id}" id="${sec.id}">
+            <div class="sec-head">
+              <div class="sec-title-wrap">
+                <span class="sec-num">${sec.num}</span>
+                <h2>${sec.title} · ${sec.zhTitle}</h2>
+              </div>
+              <span class="sec-source">${sec.source}</span>
+            </div>
+            <div class="cards">${cardsHtml}</div>
+          </section>
+        `);
+      }
+
+      root.innerHTML = htmlParts.join("");
+      emptyState.classList.toggle("visible", shown === 0);
+      matchCountEl.textContent = q || activeCategory !== "all"
+        ? `显示 ${shown} / ${totalCount} 条`
+        : `${totalCount} 条`;
+    }
+
+    searchInput.addEventListener("input", render);
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      render();
+    });
+
+    // Theme toggle
+    const themeBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    function syncThemeLabel() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeLabel.textContent = isDark ? "浅色模式" : "深色模式";
+    }
+    syncThemeLabel();
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("glossary-theme", next); } catch {}
+      syncThemeLabel();
+    });
+
+    buildPills();
+    render();
+  </script>
+</body>
+</html>
